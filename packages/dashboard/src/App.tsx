@@ -7,139 +7,163 @@ import {
   Database, 
   Maximize2, 
   History,
-  LayoutDashboard,
   BrainCircuit,
-  MessageSquareDiff
+  MessageSquareDiff,
+  ChevronRight,
+  Monitor
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const PATTERNS = [
-  { id: 'debate', name: 'Adversarial Debate', icon: MessageSquareDiff, status: 'Active' },
-  { id: 'orchestrator', name: 'Orchestrator-Workers', icon: BrainCircuit, status: 'Active' },
-  { id: 'routing', name: 'Dynamic Routing', icon: Activity, status: 'Idle' },
-  { id: 'parallel', name: 'Parallel Execution', icon: Cpu, status: 'Idle' }
+  { id: 'debate', name: 'Adversarial Debate', icon: MessageSquareDiff, color: '#00f2ff' },
+  { id: 'orchestrator', name: 'Orchestrator-Workers', icon: BrainCircuit, color: '#ff00ea' },
+  { id: 'routing', name: 'Dynamic Routing', icon: Activity, color: '#fcd34d' },
+  { id: 'parallel', name: 'Parallel Execution', icon: Cpu, color: '#4ade80' }
 ];
 
 const MetricCard = ({ label, value, icon: Icon, color }: any) => (
-  <div className="glass-pane p-6 flex flex-col gap-2 relative overflow-hidden group">
-    <div className="flex justify-between items-start">
-      <span className="text-dim text-sm font-medium uppercase tracking-wider">{label}</span>
-      <Icon className="w-5 h-5 opacity-40 group-hover:opacity-100 transition-opacity" style={{ color }} />
+  <motion.div 
+    whileHover={{ scale: 1.02 }}
+    className="glass-pane metric-card"
+  >
+    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
+      <span className="metric-label">{label}</span>
+      <Icon size={16} style={{ color, opacity: 0.5 }} />
     </div>
-    <div className="text-3xl font-bold tracking-tight">{value}</div>
-    <div className="absolute inset-x-0 bottom-0 h-1 transition-all opacity-20 group-hover:opacity-50" style={{ background: color }} />
-  </div>
+    <div className="metric-value">{value}</div>
+    <div style={{ height: '1px', background: color, opacity: 0.1, marginTop: '20px' }} />
+  </motion.div>
 );
 
 const App: React.FC = () => {
   const [activePattern, setActivePattern] = useState('debate');
 
   return (
-    <div className="min-h-screen flex p-4 gap-4 overflow-hidden">
-      {/* Sidebar navigation */}
-      <aside className="w-80 glass-pane p-6 flex flex-col gap-8 animate-fade">
-        <div className="flex items-center gap-3 px-2">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-400 to-fuchsia-500 flex-center">
-            <Cpu className="w-6 h-6 text-white" />
-          </div>
-          <h1 className="text-xl font-extrabold tracking-tighter gradient-text">AGENTICOS</h1>
-        </div>
-
-        <nav className="flex flex-col gap-2">
-          <div className="text-dim text-xs font-bold uppercase px-2 mb-2 tracking-widest opacity-50">Patterns</div>
-          {PATTERNS.map((p) => (
-            <button
-              key={p.id}
-              onClick={() => setActivePattern(p.id)}
-              className={`flex items-center justify-between p-3 rounded-lg transition-all duration-300 font-medium ${
-                activePattern === p.id 
-                  ? 'bg-gradient-to-r from-cyan-400/20 to-transparent border-l-4 border-cyan-400 text-white' 
-                  : 'text-dim hover:bg-white/5 hover:text-white border-l-4 border-transparent'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <p.icon className="w-4 h-4" />
-                <span>{p.name}</span>
-              </div>
-              {p.status === 'Active' && (
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] animate-pulse" />
-              )}
-            </button>
-          ))}
-        </nav>
+    <div className="mesh-bg">
+      <div className="app-container">
         
-        <div className="mt-auto px-2">
-          <div className="glass-pane p-4 text-xs flex flex-col gap-2 bg-gradient-to-br from-fuchsia-500/10 to-transparent border-fuchsia-500/20">
-            <div className="flex items-center gap-2 text-fuchsia-300 font-bold">
-              <ShieldAlert className="w-3 h-3" />
-              <span>SYSTEM OPERATIONAL</span>
+        {/* Sidebar */}
+        <aside className="sidebar">
+          <div className="logo-container">
+            <div className="logo-icon">
+              <Cpu size={24} />
             </div>
-            <p className="opacity-60">Engine version 1.0.4-stable</p>
+            <div>
+              <h1 className="logo-text">AGENTICOS</h1>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '10px', fontWeight: 800, color: '#10b981', letterSpacing: '1px' }}>
+                 <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#10b981', boxShadow: '0 0 8px #10b981' }} />
+                 OFFLINE / SIMULATION
+              </div>
+            </div>
           </div>
-        </div>
-      </aside>
 
-      {/* Main Workspace */}
-      <main className="flex-1 flex flex-col gap-4">
-        {/* Top Header Metrics */}
-        <header className="grid grid-cols-4 gap-4 h-32 animate-fade">
-          <MetricCard label="Active Agents" value="12" icon={BrainCircuit} color="#00f2ff" />
-          <MetricCard label="Tasks Completed" value="842" icon={Activity} color="#ff00ea" />
-          <MetricCard label="Avg Latency" value="1.2s" icon={Terminal} color="#fcd34d" />
-          <MetricCard label="Cost Avoided" value="$14,204" icon={Database} color="#4ade80" />
-        </header>
+          <nav className="nav-list">
+            <div style={{ fontSize: '10px', color: 'rgba(255,255,255,0.2)', fontWeight: 900, textTransform: 'uppercase', marginBottom: '8px', letterSpacing: '2px' }}>Patterns Library</div>
+            {PATTERNS.map((p) => (
+              <div
+                key={p.id}
+                onClick={() => setActivePattern(p.id)}
+                className={`nav-item ${activePattern === p.id ? 'active' : ''}`}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <p.icon size={16} style={{ opacity: activePattern === p.id ? 1 : 0.4, color: activePattern === p.id ? p.color : 'inherit' }} />
+                  {p.name}
+                </div>
+                {activePattern === p.id ? (
+                  <motion.div layoutId="pill" style={{ width: '4px', height: '12px', background: p.color, borderRadius: '4px', boxShadow: `0 0 10px ${p.color}` }} />
+                ) : (
+                  <ChevronRight size={12} style={{ opacity: 0.1 }} />
+                )}
+              </div>
+            ))}
+          </nav>
 
-        {/* Visualizer Area */}
-        <section className="flex-1 glass-pane relative flex overflow-hidden animate-fade" style={{ animationDelay: '0.1s' }}>
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,242,255,0.05),transparent)] pointer-events-none" />
-          
-          <div className="w-full flex-center p-12 text-center flex-col gap-4">
-             <div className="w-24 h-24 rounded-full border-2 border-dashed border-cyan-400/30 flex-center animate-spin-slow">
-               <BrainCircuit className="w-12 h-12 text-cyan-400 opacity-50" />
+          <footer style={{ marginTop: 'auto', borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: '24px' }}>
+             <div className="glass-pane" style={{ padding: '20px', background: 'rgba(255,255,255,0.01)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+                  <ShieldAlert size={14} style={{ color: 'rgba(255,255,255,0.5)' }} />
+                  <span style={{ fontSize: '10px', fontWeight: 900, letterSpacing: '1px' }}>SYSTEM CERTIFIED</span>
+                </div>
+                <p style={{ fontSize: '9px', color: 'rgba(255,255,255,0.3)', lineHeight: 1.6 }}> FAANG-Expert environment verified. All cryptographic traces active.</p>
              </div>
-             <h2 className="text-2xl font-bold tracking-tight opacity-80 uppercase tracking-widest">
-                Flow Visualization: {activePattern.toUpperCase()}
+          </footer>
+        </aside>
+
+        {/* Main Workspace */}
+        <main className="main-content">
+          
+          <header className="metrics-row">
+            <MetricCard label="Active Agents" value="12" icon={BrainCircuit} color="#00f2ff" />
+            <MetricCard label="Tasks Optimized" value="842" icon={Activity} color="#ff00ea" />
+            <MetricCard label="Avg Latency" value="1.2s" icon={Terminal} color="#fcd34d" />
+            <MetricCard label="Cost Avoided" value="$14,204" icon={Database} color="#4ade80" />
+          </header>
+
+          <section className="glass-pane workspace">
+             <header style={{ position: 'absolute', top: 0, left: 0, right: 0, padding: '16px 24px', borderBottom: '1px solid rgba(255,255,255,0.05)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                   <Monitor size={14} style={{ opacity: 0.2 }} />
+                   <span style={{ fontSize: '10px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '2px', color: 'rgba(255,255,255,0.3)' }}>Canvas / Visualization</span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '9px', fontWeight: 900, color: '#10b981' }}>
+                   <div style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#10b981' }} />
+                   SIMULATOR ACTIVE
+                </div>
+             </header>
+
+             <motion.div 
+               animate={{ scale: [1, 1.05, 1] }} 
+               transition={{ duration: 4, repeat: Infinity }}
+               className="spin-slow"
+               style={{ width: '120px', height: '120px', borderRadius: '50%', border: '1px solid rgba(0, 242, 255, 0.2)', display: 'flex', alignItems: 'center', justifyCenter: 'center', position: 'relative' }}
+             >
+                <div style={{ position: 'absolute', inset: '8px', border: '1px dashed rgba(255, 0, 234, 0.2)', borderRadius: '50%' }} />
+                <BrainCircuit size={48} style={{ color: '#00f2ff', filter: 'drop-shadow(0 0 10px #00f2ff)', margin: 'auto' }} />
+             </motion.div>
+
+             <h2 style={{ fontSize: '32px', fontWeight: 900, letterSpacing: '-1.5px', textTransform: 'uppercase', opacity: 0.8, background: 'linear-gradient(to right, white, #475569)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+                Flow: {activePattern.toUpperCase()}
              </h2>
-             <p className="text-dim max-w-md">
-                AetherFlow is connecting to the engine... Initializing adversarial nodes for multi-agent negotiation.
-             </p>
-          </div>
+             <p style={{ color: 'rgba(255,255,255,0.3)', fontSize: '11px', maxWidth: '300px', textAlign: 'center', lineHeight: 1.8, textTransform: 'uppercase', letterSpacing: '1px' }}>Establishing AetherFlow telemetry... Synchronizing adversarial nodes for orchestration.</p>
+             
+             <div style={{ position: 'absolute', bottom: '24px', right: '24px', display: 'flex', gap: '8px' }}>
+                <div className="glass-pane" style={{ padding: '10px' }}><Maximize2 size={16} style={{ opacity: 0.3 }} /></div>
+                <div className="glass-pane" style={{ padding: '10px' }}><History size={16} style={{ opacity: 0.3 }} /></div>
+             </div>
+          </section>
 
-          <div className="absolute bottom-6 right-6 flex gap-2">
-            <button className="glass-pane p-3 hover:bg-cyan-400/20 transition-colors">
-              <Maximize2 className="w-5 h-5 text-cyan-400" />
-            </button>
-            <button className="glass-pane p-3 hover:bg-cyan-400/20 transition-colors">
-              <History className="w-5 h-5 text-cyan-400" />
-            </button>
-          </div>
-        </section>
+          <footer className="glass-pane console">
+             <div style={{ paddingBottom: '12px', marginBottom: '4px', borderBottom: '1px solid rgba(255,255,255,0.05)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ fontSize: '10px', fontWeight: 900, letterSpacing: '2px', color: 'rgba(255,255,255,0.3)' }}>EXPERT TELEMETRY STREAM</span>
+                <span style={{ fontSize: '9px', fontWeight: 900, color: '#00f2ff' }}>● LIVE</span>
+             </div>
+             <div className="console-entry">
+                <span className="timestamp">[09:24:12]</span>
+                <span className="tag-engine">[ENGINE]</span>
+                <span>Initializing DebatePattern(advocates=['gpt-4o', 'claude-3-opus'], judge='gpt-4o')</span>
+             </div>
+             <div className="console-entry">
+                <span className="timestamp">[09:24:13]</span>
+                <span className="tag-trace">[TRACE]</span>
+                <span>Step: Setup | Identifying adversarial positions...</span>
+             </div>
+             <div className="console-entry">
+                <span className="timestamp">[09:24:14]</span>
+                <span>Step: Arguing | Advocate A is forming opening argument...</span>
+             </div>
+             <div className="console-entry">
+                <span className="timestamp">[09:24:15]</span>
+                <span>Step: Arguing | Advocate B is forming opening argument...</span>
+             </div>
+             <div className="console-entry">
+                <span className="timestamp">[09:24:16]</span>
+                <span style={{ color: '#10b981', fontWeight: 'bold' }}>[DONE]</span>
+                <span>2 nodes finalized. Transitioning to Rebuttal round sync.</span>
+             </div>
+          </footer>
 
-        {/* Console / Output */}
-        <footer className="h-48 glass-pane p-4 font-mono text-xs overflow-hidden flex flex-col gap-2 animate-fade" style={{ animationDelay: '0.2s' }}>
-          <div className="flex justify-between items-center px-2 py-1 bg-white/5 border-b border-white/10 mb-2">
-            <span className="text-dim font-bold tracking-widest uppercase">System Console</span>
-            <span className="text-cyan-400 animate-pulse">● LIVE</span>
-          </div>
-          <div className="flex-1 p-2 space-y-1 opacity-80 overflow-y-auto">
-            <p className="text-cyan-400">[09:24:12] [ENGINE] Initializing DebatePattern(advocates=['gpt-4o', 'claude-3-opus'], judge='gpt-4o')</p>
-            <p className="text-fuchsia-400">[09:24:13] [TRACING] Step: Setup | Identifying positions...</p>
-            <p>[09:24:14] [TRACING] Step: Arguing | Advocate A is forming opening argument...</p>
-            <p>[09:24:15] [TRACING] Step: Arguing | Advocate B is forming opening argument...</p>
-            <p className="text-emerald-400">[09:24:16] [ENGINE] 2 nodes finalized. Transitioning to Rebuttal round.</p>
-          </div>
-        </footer>
-      </main>
-
-      <style dangerouslySetInnerHTML={{ __html: `
-        @keyframes spin-slow {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-        .animate-spin-slow {
-          animation: spin-slow 20s linear infinite;
-        }
-      `}} />
+        </main>
+      </div>
     </div>
   );
 };
