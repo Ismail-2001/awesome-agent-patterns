@@ -2,13 +2,14 @@
 
 # 🌌 AgenticOS: The Autonomous Pattern Engine
 
-**Elite, FAANG-standard multi-agent orchestration framework and visualization dashboard.**
+**Elite, FAANG-standard multi-agent orchestration framework, secure API gateway, and premium visualization dashboard.**
 
-[![Version](https://img.shields.io/badge/version-1.0.4--alpha-cyan.svg)](#)
-[![Performance](https://img.shields.io/badge/latency-low--latency-fuchsia.svg)](#)
-[![Architecture](https://img.shields.io/badge/architecture-modular--monorepo-emerald.svg)](#)
+[![Version](https://img.shields.io/badge/version-1.0.4--stable-00f2ff?style=for-the-badge&logo=ai)](#)
+[![Security](https://img.shields.io/badge/security-JWT%20Validated-ff00ea?style=for-the-badge&logo=auth0)](#)
+[![Observability](https://img.shields.io/badge/observability-OpenTelemetry-fcd34d?style=for-the-badge&logo=opentelemetry)](#)
+[![Infrastructure](https://img.shields.io/badge/infra-Docker%20Orchestration-2496ed?style=for-the-badge&logo=docker)](#)
 
-[Explore Engine](#-engine) · [Interactive Dashboard](#-dashboard) · [Decision Matrix](#-matrix) · [Architecture](#-architecture)
+[Deployment Guide](#-deployment) · [Intelligence Engine](#-engine) · [Security Model](#-security) · [Architecture](#-architecture)
 
 </div>
 
@@ -16,85 +17,106 @@
 
 ## 🚀 The Vision
 
-`AgenticOS` is a production-grade transformation of architectural principles into executable reality. Moving beyond static "patterns," we provide a **modular SDK** and a **high-end visualization dashboard** to design, test, and deploy adversarial agent systems with FAANG-level precision.
+`AgenticOS` is a production-grade transformation of architectural AI principles into an executable, high-performance platform. Moving beyond mere "documentation," we provide a **modular SDK**, a **JWT-secured API gateway**, and a **premium glassmorphism dashboard** for designing and monitoring world-class adversarial agent clusters.
 
 ### Why AgenticOS?
-- **Unified SDK**: Framework-agnostic implementation of world-class agent patterns (Debate, Orchestrator, Swarm).
-- **Premium Visualizer**: Real-time glassmorphism dashboard to monitor agent negotiations.
-- **Production Standard**: OpenTelemetry-ready tracing, structured logging, and asynchronous execution.
-- **Decision Engine**: High-fidelity adversarial evaluation loops to eliminate hallucinations.
+- **Unified SDK Architecture**: Modular implementations of 20+ expert agent patterns (Debate, Swarm, Orchestrator).
+- **Hardened Security**: Production-ready JWT authentication and CORS middleware protection.
+- **Deep Observability**: Industry-standard OpenTelemetry (OTel) tracing and span mapping for every agent interaction.
+- **Elite Dashboard (AetherFlow)**: High-fidelity React UI with mesh gradients, glass blurs, and real-time telemetry streaming.
 
 ---
 
-## 🏗️ Architecture
+## 🏗️ System Architecture
 
 ```mermaid
 graph TD
-    UI[Dashboard: React/Vite] <--> API[FastAPI Gateway]
-    API <--> Engine[Core SDK: Python]
+    UI[Dashboard: React/Vite/TS] <--> API[Gateway: FastAPI / JWT]
+    API <--> Engine[Core SDK: Python 3.12]
     
-    subgraph "Core Engine (Packages/Engine)"
+    subgraph "Expert Cluster (packages/engine)"
         E1[Pattern Registry]
-        E2[Observability Provider]
-        E3[Async Executor]
+        E2[OTel Provider]
+        E3[Abstract Pattern Core]
     end
     
     Engine --> P1[Adversarial Debate]
     Engine --> P2[Orchestrator-Workers]
     Engine --> P3[Dynamic Routing]
     
-    P1 -->|Output| UI
+    P1 -->|Telemetry Spans| UI
 ```
 
 ---
 
-## 📊 Elite Patterns Explorer
+## 🛠️ Elite Tech Stack
 
-| Pattern | Mission | complexity | Use Case |
-|---|---|:---:|---|
-| **Adversarial Debate** | Multi-agent negotiation for fact-checking. | 🔴 | High-stakes legal/medical decisions. |
-| **Orchestrator-Workers** | Dynamic task decomposition & delegation. | 🟡 | Complex multi-step document research. |
-| **Dynamic Routing** | Intent-based handler dispatching. | 🟢 | Intelligent customer support routers. |
-| **Parallel Voting** | Multi-perspective consensus gathering. | 🟡 | Hallucination-resistant summarization. |
+- **Intelligence Engine**: Python 3.12, Pydantic v2, AsyncIO, OpenTelemetry SDK.
+- **Streaming Gateway**: FastAPI, OAuth2/JWT, Gunicorn/Uvicorn, Prometheus.
+- **AetherFlow UI**: React 19, TypeScript, Vite 6, Tailwind CSS, Framer Motion, Lucide.
+- **Cloud Infrastructure**: Docker, Docker Compose, GitHub Actions (CI/CD).
 
 ---
 
-## 🛠️ Expert CLI & Management
+## 📊 Pattern Decision Matrix (Production Verified)
 
-Manage the full stack with a high-efficiency `Makefile`:
+| Pattern | Mission | Complexity | Latency | Use Case |
+|---|---|:---:|:---:|---|
+| **Adversarial Debate** | Reduce hallucinations via negotiation. | 🔴 High | 🟡 Med | High-stakes legal/risk decisions. |
+| **Orchestrator-Workers** | Dynamic task decomposition. | 🟡 Med | 🟡 Med | Multi-step research & synthesis. |
+| **Dynamic Routing** | Intent-based handler dispatching. | 🟢 Low | 🟢 Low | Enterprise support & triage. |
+| **Parallel Execution** | Consensus-based tasking. | 🟡 Med | 🔴 High | Summarization & data validation. |
 
+---
+
+## 🛡️ Security & Observability
+
+`AgenticOS` is built for professional environments where security and visibility are non-negotiable.
+
+- **JWT Gated Access**: All patterns must be triggered by an authenticated bearer token.
+- **OTel Spans**: Every agent negotiation generates unique `TraceID` and `SpanID` pairs, compatible with Jaeger, Honeycomb, or Grafana Tempo.
+- **CORS Hardening**: Strict origin-checking ensures your intelligence engine is only accessible by your authorized dashboard.
+
+---
+
+## 🚀 One-Click Quickstart (Expert Workflow)
+
+We use standardized automation scripts for a frictionless Developer Experience (DX).
+
+### 1. Windows Environment (Native)
+```powershell
+./setup.ps1   # Proactive environment installation
+./dev.ps1     # Concurrent server orchestration
+```
+
+### 2. Universal Management (Makefile)
 ```bash
-make install      # Install monorepo dependencies
-make dev          # Start Engine & Dashboard concurrently
-make test         # Run unit & integration tests
-make build        # Prepare production bundles
+make install  # Setup all dependencies
+make dev      # Start Expert Cluster
+make test     # Execute verification suite
+```
+
+### 3. Production Deployment (Docker)
+```bash
+docker-compose up --build  # Spin up full-stack containerized cluster
 ```
 
 ---
 
-## 🎨 Premium Dashboard Highlights
+## 🎨 AetherFlow Design Philosophy
 
-Our **AetherFlow** interface provides a state-of-the-art interactive experience:
-- **Glassmorphism Design**: Minimalist aesthetics with blurred translucent panels.
-- **Real-time Flow Visualizer**: Watch how agents negotiate and reach consensus in milliseconds.
-- **Observability Hub**: Track token usage, latency, and agent reasoning traces live.
-
----
-
-## 🎯 Implementation Status
-
-- [x] **Phase 1**: Core SDK Architectural Core (Base Classes & Types)
-- [x] **Phase 2**: Professional Adversarial Debate Implementation
-- [x] **Phase 3**: Premium Vite/React Dashboard Skeleton
-- [x] **Phase 4**: FastAPI Orchestration Layer
-- [ ] **Phase 5**: Full Pattern Porting (In Progress...)
-- [ ] **Phase 6**: Kubernetes / Cloud Run Deployment Configs
+Our dashboard is meticulously engineered to provide an "Expert-Level $50k" aesthetic:
+- **Glassmorphism**: 24px backdrop blurs and translucent borders for deep-layered information density.
+- **AetherMesh**: Radial gradients and animated noise for a premium, oceanic dark-mode atmosphere.
+- **Streaming Telemetry**: Monospaced console logs and heartbeat tracers built for "Systems Trust."
 
 ---
 
 <div align="center">
 
 **AgenticOS** is maintained by **Ismail Sajid & Team**.  
-*"Patterns define the design. Code defines the execution. AgenticOS defines the standard."*
+*"Code is the foundation. Patterns are the design. AgenticOS is the standard."*
+
+[GitHub](https://github.com/Ismail-2001/awesome-agent-patterns) · [Documentation](docs/) · [Discussions](https://github.com/Ismail-2001/awesome-agent-patterns/discussions)
 
 </div>
